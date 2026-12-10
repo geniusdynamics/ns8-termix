@@ -252,3 +252,14 @@ The command sets `ALLOW_PASSWORD_LOGIN=true` and
 `OIDC_SILENT_LOGIN_DEFAULT=false` and restarts Termix. Use your local
 administrator password at the sign-in page. The saved provider and its
 client credentials remain available for when the provider recovers.
+
+## Metrics
+
+`imageroot/bin/export-metrics` exports Prometheus metrics through the NS8 node
+exporter (run every 5 minutes, no HTTP port is opened): `termix_module_info`,
+`termix_module_configured`, `termix_containers_running` and
+`termix_containers_total`.
+
+Metrics are on by default. Disable them per instance with
+`redis-exec HSET module/<module_id>/metrics enabled 0`, re-enable with
+`enabled 1`; `METRICS_ENABLED=0` in the module environment also disables them.
