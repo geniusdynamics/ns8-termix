@@ -162,7 +162,7 @@ Check if a published NS8 provider registers a working Termix sign-in
     ...    curl -kfSs --resolve ${KEYCLOAK_HOST}:443:127.0.0.1 https://${KEYCLOAK_HOST}/realms/master/.well-known/openid-configuration >/dev/null
     Run node command    api-cli run module/${keycloak_id}/configure-ns8-sso --data '{"enabled":true}'
     Run node command    install -d -m 0700 ${CA_DIR}
-    Run node command    cd ${CA_DIR} && openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=Termix-OIDC-CI -keyout ca.key -out ca.crt -days 2 >/dev/null 2>&1
+    Run node command    cd ${CA_DIR} && openssl req -x509 -newkey rsa:2048 -nodes -subj /CN=Termix-OIDC-CI -addext 'basicConstraints=critical,CA:TRUE' -addext 'keyUsage=critical,keyCertSign,cRLSign' -keyout ca.key -out ca.crt -days 2 >/dev/null 2>&1
     Run node command
     ...    cd ${CA_DIR} && openssl req -new -newkey rsa:2048 -nodes -subj /CN=${KEYCLOAK_HOST} -keyout tls.key -out tls.csr >/dev/null 2>&1 && echo 'subjectAltName=DNS:${KEYCLOAK_HOST},DNS:${MANAGED_HOST}' > tls.ext && openssl x509 -req -in tls.csr -CA ca.crt -CAkey ca.key -CAcreateserial -out tls.crt -days 2 -extfile tls.ext
     Run node command
