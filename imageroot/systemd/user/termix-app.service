@@ -7,12 +7,18 @@
 Description=Podman termix-app.service
 BindsTo=termix.service
 After=termix.service
+# Do not flap in a tight loop (see RestartSec below)
+StartLimitIntervalSec=300
+StartLimitBurst=5
 
 [Service]
 Environment=PODMAN_SYSTEMD_UNIT=%n
 EnvironmentFile=%S/state/environment
 WorkingDirectory=%S/state
 Restart=always
+# Do not flap in a tight loop: a broken start should not keep
+# tearing down the pod (and every terminal session) every second.
+RestartSec=10
 TimeoutStopSec=70
 # The first start after the 26.x update may migrate old data, see bin/prepare-termix-data
 TimeoutStartSec=1200

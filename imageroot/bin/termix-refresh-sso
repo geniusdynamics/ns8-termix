@@ -16,5 +16,8 @@ with sso.locked():
     except sso.ConfigError as error:
         sys.exit(f"Termix SSO refresh failed ({error})")
     if updated != current:
+        # Say why in the journal: this restart ends every open terminal session
+        changed = sorted(k for k in set(updated) | set(current) if updated.get(k) != current.get(k))
+        print(f"termix-refresh-sso: restarting Termix, changed: {', '.join(changed)}", file=sys.stderr)
         sso.save(updated, current)
         subprocess.run(["systemctl", "--user", "try-restart", "termix.service", "termix-app.service"], check=True)
